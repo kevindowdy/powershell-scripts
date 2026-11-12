@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-11-02
+
+### Changed
+- `start-servicenow-bot.ps1` to run the `servicenow-bot-v1.0.1` automation
+
 ## [0.7.0] - 2026-11-02
 
 ### Added
