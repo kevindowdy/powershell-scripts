@@ -2,7 +2,7 @@
 
 
 $AutomationName = "servicenow-bot"
-$Version = "1.0.1"
+$Version = "1.1.0"
 
 $UiRobot = "C:\Program Files\UiPath\Studio\UiRobot.exe"
 $BasePackagePath = "$env:USERPROFILE\Documents\Packages"
