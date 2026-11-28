@@ -2,7 +2,7 @@
 
 
 $AutomationName = "saltminer-bot"
-$Version = "3.0.0"
+$Version = "3.1.0"
 
 $UiRobot = "C:\Program Files\UiPath\Studio\UiRobot.exe"
 $BasePackagePath = "$env:USERPROFILE\Documents\Packages"
