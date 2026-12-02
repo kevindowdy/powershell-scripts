@@ -71,4 +71,27 @@ schtasks /Create `
 
 Task Scheduler shows the exit code under *Last Run Result* (`0x5` = 5). The launcher log is `Documents\Temporary\FIG_App_Logs\servicenow-bot_<yyyyMMdd>.log`; the bot's own logs are in Orchestrator/UiRobot logs and `FIG_App_Logs\app_<yyyyMMdd>.log`. A failed run can be rerun safely: the bot deletes and recreates the day's outputs and the upload replaces the existing file.
 
+## Run the MFA tracking bot daily at 6 AM
+`start-mfa-tracking-bot.ps1` runs the `mfa-tracking-bot` UiPath package (refreshes the SharePoint `MFA Compliance Tracker` list). Run it by hand first: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start-mfa-tracking-bot.ps1`
+```
+schtasks /Create `
+    /TN "MFA Tracking Bot" `
+    /TR "powershell.exe -NoProfile -ExecutionPolicy Bypass -File $env:USERPROFILE\Documents\Tools\powershell-scripts\start-mfa-tracking-bot.ps1" `
+    /SC DAILY `
+    /ST 06:00 `
+    /F
+```
+* Needs `UiRobot.exe`, `Documents\Packages\mfa-tracking-bot.<version>.nupkg` (bump `$Version` in the script on each publish) and the `fetch-mfa-data` / `refresh-mfa-tracker` repos under `Documents\Tools`.
+* Scheduled at 06:00 so it does not overlap the 04:00 ServiceNow run: both use UiPath in the same logged-on session.
+* Same account, logged-on, overlap and `-ExecutionPolicy Bypass` notes as the ServiceNow task above. Run on demand: `schtasks /Run /TN "MFA Tracking Bot"`
+
+## Current bot versions
+Each launcher pins the package version it runs; bump `$Version` when a new package is published to `Documents\Packages`.
+
+| Launcher | Package | Version |
+|---|---|---|
+| `start-servicenow-bot.ps1` | `servicenow-bot` | 1.3.0 |
+| `start-saltminer-data-pipeline.ps1` | `saltminer-bot` | 3.2.0 |
+| `start-mfa-tracking-bot.ps1` | `mfa-tracking-bot` | 1.2.0 |
+
 Tests (Windows, Pester 5): `Invoke-Pester -Output Detailed`

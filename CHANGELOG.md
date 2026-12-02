@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-02
+
+### Added
+- `start-mfa-tracking-bot.ps1` to run the `mfa-tracking-bot` automation
+- README section with the `schtasks` command to schedule `mfa-tracking-bot` daily at 6 AM
+
+### Changed
+- `servicenow-bot` to `1.3.0`
+- `saltminer-bot` to `3.2.0`
+- `mfa-tracking-bot` to `1.2.0`
+
 ## [0.9.0] - 2026-11-28
 
 ### Changed
