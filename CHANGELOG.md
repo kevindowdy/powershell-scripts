@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-02
+
+### Added
+- README `schtasks` entry for `saltminer-bot`, daily at 3 AM
+
+### Changed
+- `servicenow-bot` schedule moved from 4 AM to 1 AM (README)
+
 ## [0.10.0] - 2026-12-02
 
 ### Added
