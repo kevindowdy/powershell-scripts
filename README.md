@@ -81,28 +81,18 @@ schtasks /Create `
     /MO 3 `
     /F
 ```
-* Parameters (all optional): `-StorageStatePath` (default `Documents\Temporary\FIG_Storage_State\test_storage_state.json`, the test-plan copy; pass the production file explicitly), `-Refresh` (`insight`), `-TokenGeneratorPath` (`Documents\Tools\token-generator`), `-PythonExecutablePath` (found on PATH), `-LogDirectory`. Append them to `/TR` to override.
+* Edit the variables at the top of the script to change the Python path, the `refresh_token.py` location, the storage-state file (defaults to the test-plan copy `test_storage_state.json`; point it at the production file later) or the refresh name.
 * Needs the `token-generator` checkout with its requirements installed for that Python, Google Chrome, and an existing storage-state file from the token-generator login script.
 * Runs as the creating user while logged on (no `/RU`); the state file must be readable and writable by that account. Do not run it from a different account than the one that consumes the file.
 * Default "do not start a new instance" skips overlapping runs; each run takes about 2.5 minutes. After a reboot the next 3-hour slot runs it (it does not run at logon).
 * Safe to run twice: each run only replaces the file after a successful refresh. A failed run leaves the last good file untouched.
 
-| Exit code | Meaning |
-|---|---|
-| 0 | Refreshed and saved |
-| 1 | Unexpected failure (nothing saved) |
-| 2 | Invalid configuration (state file missing/invalid, Chrome missing) |
-| 3 | Session expired or revoked: **sign in again manually**, then copy the new state file into place |
-| 4 | Refresh interaction failed (button not found, timeout) |
-| 10 | Missing dependency (Python or `refresh_token.py`) |
-| 11 | Python could not be launched |
-
-Log: `Documents\Temporary\FIG_App_Logs\token-refresh_<yyyyMMdd>.log` (launcher lines plus the tool's output, prefixed `refresh_token:`; no cookie values). Check `schtasks /Query /TN "Insight Token Refresh" /V /FO LIST` for *Last Run Result* (`0x3` = session expired).
+The exit code is `refresh_token.py`'s: 0 refreshed and saved, 1 unexpected failure, 2 invalid configuration (state file missing/invalid, Chrome missing), 3 session expired or revoked (**sign in again manually**, then copy the new state file into place), 4 refresh interaction failed. Nothing is saved on any non-zero code. Task Scheduler shows it under *Last Run Result* (`0x3` = session expired); the launcher writes no log file (same as the other launchers), so *Last Run Result* is the signal.
 
 ### Multi-day test plan
 1. Sign in with `login_setup.py`; copy the generated state to `test_storage_state.json`.
 2. Create the task above (every 3 hours).
-3. Wednesday, Thursday, Friday: confirm the test state still authenticates to Insight. Record each day, and the first run that logs `reauthentication_required` (exit 3).
+3. Wednesday, Thursday, Friday: confirm the test state still authenticates to Insight. Record each day, and the first run whose *Last Run Result* is `0x3` (session expired).
 4. After three days the session is good for at least 7 days; keep monitoring.
 
 ## Run the Saltminer bot daily at 3 AM
