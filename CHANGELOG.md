@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-15
+
+### Added
+- `start-token-refresh.ps1` to run token-generator's `refresh_token.py` for `insight`, with logging to `FIG_App_Logs` and documented exit codes (passes through 0-4, adds 10 missing dependency, 11 launch failure)
+- README section with the `schtasks` command to refresh the Insight session every 3 hours, and the multi-day test plan
+
 ## [0.11.0] - 2026-12-02
 
 ### Added
