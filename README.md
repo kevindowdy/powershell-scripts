@@ -82,7 +82,7 @@ schtasks /Create `
     /F
 ```
 * Parameters (all optional): `-StorageStatePath` (default `Documents\Temporary\FIG_Storage_State\test_storage_state.json`, the test-plan copy; pass the production file explicitly), `-Refresh` (`insight`), `-TokenGeneratorPath` (`Documents\Tools\token-generator`), `-PythonExecutablePath` (found on PATH), `-LogDirectory`. Append them to `/TR` to override.
-* Needs the `token-generator` checkout with its requirements installed for that Python, Google Chrome, and an existing storage-state file from the token-generator login script. `INSIGHT_URL` and `INSIGHT_AUTH_BUTTON_NAME` must be set in `refresh_token.py` first (exit 2 until then).
+* Needs the `token-generator` checkout with its requirements installed for that Python, Google Chrome, and an existing storage-state file from the token-generator login script.
 * Runs as the creating user while logged on (no `/RU`); the state file must be readable and writable by that account. Do not run it from a different account than the one that consumes the file.
 * Default "do not start a new instance" skips overlapping runs; each run takes about 2.5 minutes. After a reboot the next 3-hour slot runs it (it does not run at logon).
 * Safe to run twice: each run only replaces the file after a successful refresh. A failed run leaves the last good file untouched.
@@ -91,7 +91,7 @@ schtasks /Create `
 |---|---|
 | 0 | Refreshed and saved |
 | 1 | Unexpected failure (nothing saved) |
-| 2 | Invalid configuration (state file missing/invalid, Chrome missing, refresh not configured) |
+| 2 | Invalid configuration (state file missing/invalid, Chrome missing) |
 | 3 | Session expired or revoked: **sign in again manually**, then copy the new state file into place |
 | 4 | Refresh interaction failed (button not found, timeout) |
 | 10 | Missing dependency (Python or `refresh_token.py`) |

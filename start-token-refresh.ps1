@@ -11,7 +11,7 @@
 # Exit codes (0-4 are passed through from refresh_token.py):
 #   0  Session refreshed and saved
 #   1  Unexpected failure (nothing saved)
-#   2  Invalid configuration (bad/missing storage state file, Chrome missing, refresh not configured)
+#   2  Invalid configuration (bad/missing storage state file, Chrome missing)
 #   3  Session expired or revoked - a person must sign in again (nothing saved)
 #   4  Refresh interaction failed (nothing saved)
 #   10 Missing dependency (Python or refresh_token.py not found)
