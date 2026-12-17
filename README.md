@@ -71,6 +71,24 @@ schtasks /Create `
 
 Task Scheduler shows the exit code under *Last Run Result* (`0x5` = 5). The launcher log is `Documents\Temporary\FIG_App_Logs\servicenow-bot_<yyyyMMdd>.log`; the bot's own logs are in Orchestrator/UiRobot logs and `FIG_App_Logs\app_<yyyyMMdd>.log`. A failed run can be rerun safely: the bot deletes and recreates the day's outputs and the upload replaces the existing file.
 
+## Refresh the Insight session every 3 hours
+`start-token-refresh.ps1` runs `token-generator\refresh_token.py <state file> insight`: it opens Insight with the saved session, clicks authenticate, waits 2 minutes, clicks a button, and saves the renewed storage state back to the same file. Run it by hand first: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start-token-refresh.ps1`
+```
+schtasks /Create `
+    /TN "Insight Token Refresh" `
+    /TR "powershell.exe -NoProfile -ExecutionPolicy Bypass -File $env:USERPROFILE\Documents\Tools\powershell-scripts\start-token-refresh.ps1" `
+    /SC HOURLY `
+    /MO 3 `
+    /F
+```
+* Edit the variables at the top of the script to change the Python path, the `refresh_token.py` location, the storage-state file (defaults to the test-plan copy `test_storage_state.json`; point it at the production file later) or the refresh name.
+* Needs the `token-generator` checkout with its requirements installed for that Python, Google Chrome, and an existing storage-state file from the token-generator login script.
+* Runs as the creating user while logged on (no `/RU`); the state file must be readable and writable by that account. Do not run it from a different account than the one that consumes the file.
+* Default "do not start a new instance" skips overlapping runs; each run takes about 2.5 minutes. After a reboot the next 3-hour slot runs it (it does not run at logon).
+* Safe to run twice: each run only replaces the file after a successful refresh. A failed run leaves the last good file untouched.
+
+The exit code is `refresh_token.py`'s: 0 refreshed and saved, 1 unexpected failure, 2 invalid configuration (state file missing/invalid, Chrome missing), 3 session expired or revoked (**sign in again manually**, then copy the new state file into place), 4 refresh interaction failed. Nothing is saved on any non-zero code. Task Scheduler shows it under *Last Run Result* (`0x3` = session expired); the launcher writes no log file (same as the other launchers), so *Last Run Result* is the signal.
+
 ## Run the Saltminer bot daily at 3 AM
 `start-saltminer-data-pipeline.ps1` runs the `saltminer-bot` UiPath package. Run it by hand first: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start-saltminer-data-pipeline.ps1`
 ```
