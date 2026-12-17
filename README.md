@@ -89,12 +89,6 @@ schtasks /Create `
 
 The exit code is `refresh_token.py`'s: 0 refreshed and saved, 1 unexpected failure, 2 invalid configuration (state file missing/invalid, Chrome missing), 3 session expired or revoked (**sign in again manually**, then copy the new state file into place), 4 refresh interaction failed. Nothing is saved on any non-zero code. Task Scheduler shows it under *Last Run Result* (`0x3` = session expired); the launcher writes no log file (same as the other launchers), so *Last Run Result* is the signal.
 
-### Multi-day test plan
-1. Sign in with `login_setup.py`; copy the generated state to `test_storage_state.json`.
-2. Create the task above (every 3 hours).
-3. Wednesday, Thursday, Friday: confirm the test state still authenticates to Insight. Record each day, and the first run whose *Last Run Result* is `0x3` (session expired).
-4. After three days the session is good for at least 7 days; keep monitoring.
-
 ## Run the Saltminer bot daily at 3 AM
 `start-saltminer-data-pipeline.ps1` runs the `saltminer-bot` UiPath package. Run it by hand first: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start-saltminer-data-pipeline.ps1`
 ```
